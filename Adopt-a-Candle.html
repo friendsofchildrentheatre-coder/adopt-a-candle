@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adopt a Candle – Keep Her Light Alive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06231e;--bg2:#0b3a31;--ink:#f6efe0;--mute:#b9c9bf;--accent:#ffb347;--btn-ink:#2a1700;--line:rgba(246,239,224,.22);--wax:#f3e6c8;--panel:rgba(255,255,255,.06);color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f8f2e4;--bg2:#efe3c6;--ink:#1c2a25;--mute:#475a51;--accent:#a84e08;--btn-ink:#fff;--line:rgba(28,42,37,.25);--wax:#fffaf0;--panel:rgba(255,255,255,.65);color-scheme:light}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-block;font:700 1rem "Nunito Sans",system-ui,sans-serif;text-decoration:none;border:2px solid var(--accent);border-radius:999px;padding:.8rem 1.5rem;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.main{background:var(--accent);color:var(--btn-ink)}
+.btn:hover{filter:brightness(1.08)}
+.hero{background:radial-gradient(55% 60% at 78% 30%,rgba(255,179,71,.22),transparent 70%),linear-gradient(var(--bg),var(--bg2));padding:3.5rem 0 4rem}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:700}
+.slogan{font:700 clamp(1rem,2.4vw,1.25rem)/1.4 "Nunito Sans",sans-serif;color:var(--accent);margin:1.25rem 0 .75rem}
+.lead{max-width:34rem;color:var(--mute);margin:0 0 1.75rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.big{justify-self:center;width:min(15rem,60vw)}
+.big .c{width:100%;height:auto}
+.c{display:block}
+.c .fl,.c .in{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.6s ease-in-out infinite}
+.c .fl{filter:drop-shadow(0 0 7px rgba(255,170,60,.9))}
+.c:not(.lit) .fl,.c:not(.lit) .in{display:none}
+.new .fl,.new .in{animation:ign .9s ease-out,fl 2.6s .9s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:scale(1) rotate(-1.2deg)}50%{transform:scale(.94,1.07) rotate(1.4deg)}}
+@keyframes ign{from{transform:scale(0)}to{transform:scale(1)}}
+section{padding:3.5rem 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.75rem}
+.sub{color:var(--mute);max-width:38rem;margin:0 0 1.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin-bottom:.5rem}
+label{display:block;font-weight:700;margin-bottom:.3rem}
+input[type=text]{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;width:min(22rem,100%)}
+.note{font-size:.9rem;color:var(--mute);margin:.25rem 0 0}
+output{display:block;font-weight:700;margin:1.5rem 0 .75rem}
+.wall{list-style:none;margin:0;padding:1.25rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:1rem .75rem;background:var(--panel);border:1px solid var(--line);border-radius:1rem}
+.cell{position:relative;text-align:center;min-height:9rem}
+.cell .c{width:3.4rem;margin:0 auto;position:relative}
+.cell.lit::before{content:"";position:absolute;left:50%;top:-.2rem;width:6rem;height:6rem;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,179,71,.35),transparent 65%);pointer-events:none}
+.lbl{display:block;font-size:.8rem;line-height:1.3;margin-top:.35rem;overflow-wrap:anywhere}
+.thanks{margin-top:1.5rem;padding:1.25rem 1.5rem;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 .8rem .8rem 0}
+.thanks[hidden]{display:none}
+.thanks p{margin:0 0 1rem;max-width:40rem}
+.alt{background:var(--bg2)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem;margin-top:1.5rem}
+.three h3{font-size:1.2rem;margin-bottom:.35rem}
+.three p{margin:0;color:var(--mute)}
+footer{padding:2.5rem 0 3rem;color:var(--mute);font-size:.95rem}
+footer p{margin:0 0 .5rem}
+.hero .wrap.by{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;margin-bottom:2.25rem}
+.by p{margin:0;max-width:34rem;font-weight:600;color:var(--accent);font-size:1rem;line-height:1.45}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;max-width:44rem}
+.tier{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:.9rem;padding:.9rem .5rem;cursor:pointer;text-align:center}
+.tier b{display:block;font:700 1.6rem Fraunces,Georgia,serif}
+.tier span{font-size:.9rem;color:var(--mute)}
+.tier[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 18px rgba(255,179,71,.35)}
+.pick{margin-top:1.25rem;min-height:3.5rem}
+.pick p{margin:0 0 .75rem;max-width:36rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.big{order:-1;width:8rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a1f"/><stop offset=".6" stop-color="#ffc15a"/><stop offset="1" stop-color="#fff1b8"/></linearGradient></defs></svg>
+
+<header class="hero">
+<div class="wrap by">
+<p>A campaign by the SHEEInnovate Global Initiative (SIGI) together with Story Sigana Online Cultural Centre.</p>
+</div>
+<div class="wrap">
+<div>
+<h1>Adopt a Candle – Keep Her Light Alive</h1>
+<p class="slogan">ONE CANDLE. ONE WOMAN. ONE ACT OF SOLIDARITY.</p>
+<p class="lead">Your candle is more than a light. It is a gesture of solidarity that helps turn compassion into practical support for refugee women.</p>
+<div class="cta">
+<a class="btn main" href="#wall">Light your candle</a>
+<a class="btn" href="https://www.zeffy.com/en-CA/donation-form/hygiene-kits-for-women-and-girls" target="_blank" rel="noopener">Donate to hygiene kits</a>
+</div>
+</div>
+<div class="big" id="big"></div>
+</div>
+</header>
+
+<main>
+<section id="wall">
+<div class="wrap">
+<h2>Light a candle for her</h2>
+<p class="sub">Add a dedication if you like, or leave it blank to light an anonymous candle. Then turn your candle into support.</p>
+<form id="f" autocomplete="off">
+<div class="row">
+<div>
+<label for="ded">Dedication (optional)</label>
+<input type="text" id="ded" maxlength="40" placeholder="For a mother, a sister, a friend">
+</div>
+<button class="btn main" type="submit">Light my candle</button>
+</div>
+<p class="note">Your wall is saved only in this browser. Your dedication is not sent anywhere.</p>
+</form>
+<div class="thanks" id="thanks" hidden aria-live="polite">
+<p><strong>Your candle is lit.</strong> Now make it count. Every donation to this campaign is used for hygiene kits and basic necessities for women and girls affected by conflict, displacement and poverty.</p>
+<div class="cta">
+<a class="btn main" href="https://www.zeffy.com/en-CA/donation-form/hygiene-kits-for-women-and-girls" target="_blank" rel="noopener">Donate any amount</a>
+<button class="btn" type="button" id="share">Share this campaign</button>
+</div>
+<p class="note" id="msg" role="status"></p>
+</div>
+<output id="count" aria-live="polite"></output>
+<ul class="wall" id="grid" aria-label="Your candle wall"></ul>
+</div>
+</section>
+
+<section id="give">
+<div class="wrap">
+<h2>Choose your light</h2>
+<p class="sub">Every amount counts, from one euro up. Pick a size that feels right, then finish on our secure Zeffy page, where you can type any amount you like.</p>
+<div class="tiers" role="group" aria-label="Suggested amounts">
+<button class="tier" type="button" data-a="€1" data-n="a spark"><b>€1</b><span>A spark</span></button>
+<button class="tier" type="button" data-a="€5" data-n="a flame"><b>€5</b><span>A flame</span></button>
+<button class="tier" type="button" data-a="€10" data-n="a glow"><b>€10</b><span>A glow</span></button>
+<button class="tier" type="button" data-a="€25" data-n="a lantern"><b>€25</b><span>A lantern</span></button>
+<button class="tier" type="button" data-a="€50" data-n="a beacon"><b>€50</b><span>A beacon</span></button>
+</div>
+<div class="pick" id="pick" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<h2>What your gift supports</h2>
+<p class="sub">The SHEEInnovate Global Initiative Hygiene Kit Program provides essential hygiene kits and dignity support to Sudanese women and girls affected by conflict and displacement in Uganda, Kenya and Sudan.</p>
+<div class="three">
+<div><h3>Chosen with women and girls</h3><p>Local partners select kits with menstrual products and basic hygiene supplies, with input from the women and girls who will use them.</p></div>
+<div><h3>Delivered by local partners</h3><p>Partners distribute the kits, share menstrual health information in languages participants use, and offer a private way to ask questions or give feedback.</p></div>
+<div><h3>Reported openly</h3><p>After distribution, SIGI shares aggregate results: funds raised, kits distributed and participants reached. Donors may stay anonymous.</p></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p>Run together by the SHEEInnovate Global Initiative (SIGI) and Story Sigana Online Cultural Centre.</p>
+<p><a href="https://www.zeffy.com/en-CA/donation-form/hygiene-kits-for-women-and-girls" target="_blank" rel="noopener">Donate on Zeffy</a>, a nonprofit fundraising platform.</p>
+</div>
+</footer>
+
+<script>
+function candle(lit){
+  return '<svg class="c'+(lit?' lit':'')+'" viewBox="0 0 40 120" aria-hidden="true">'+
+  '<path class="fl" d="M20 6C28 20 31 29 20 45 9 29 12 20 20 6Z" fill="url(#fg)"/>'+
+  '<path class="in" d="M20 24C24 31 25 36 20 44 15 36 16 31 20 24Z" fill="#fff6d6"/>'+
+  '<rect x="19" y="44" width="2" height="9" fill="#5a4630"/>'+
+  '<rect x="9" y="52" width="22" height="64" rx="3" fill="var(--wax)" stroke="var(--line)"/></svg>';
+}
+document.getElementById('big').innerHTML = candle(true);
+
+var KEY = 'adoptCandle.v1', list = [], newIdx = -1;
+try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (Array.isArray(p)) list = p.slice(0, 500); } } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+
+var grid = document.getElementById('grid'), count = document.getElementById('count');
+function render(){
+  grid.textContent = '';
+  var n = list.length, slots = Math.max(12, n + ((4 - n % 4) % 4));
+  for (var i = 0; i < slots; i++) {
+    var lit = i < n, li = document.createElement('li');
+    li.className = 'cell' + (lit ? ' lit' : '') + (i === newIdx ? ' new' : '');
+    li.innerHTML = candle(lit);
+    var s = document.createElement('span'); s.className = 'lbl';
+    s.textContent = lit ? (list[i].n || 'Anonymous') : '';
+    li.appendChild(s); grid.appendChild(li);
+  }
+  count.textContent = n === 0 ? 'No candles lit yet. Yours can be the first.' : n + (n === 1 ? ' candle lit' : ' candles lit') + ' on your wall';
+}
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  var inp = document.getElementById('ded'), name = inp.value.trim().slice(0, 40);
+  list.push({ n: name }); newIdx = list.length - 1; save(); render();
+  inp.value = ''; document.getElementById('thanks').hidden = false;
+});
+document.getElementById('share').addEventListener('click', function(){
+  var msg = document.getElementById('msg'), data = { title: 'Adopt a Candle – Keep Her Light Alive', text: 'One candle. One woman. One act of solidarity. Light a candle for refugee women.', url: location.href.split('#')[0] };
+  if (navigator.share) { navigator.share(data).catch(function(){}); return; }
+  try { navigator.clipboard.writeText(data.url).then(function(){ msg.textContent = 'Link copied. Paste it anywhere to share.'; }, function(){ msg.textContent = 'Copy this page address from your browser to share it.'; }); }
+  catch (e) { msg.textContent = 'Copy this page address from your browser to share it.'; }
+});
+var ZURL='https://www.zeffy.com/en-CA/donation-form/hygiene-kits-for-women-and-girls';
+var tierBtns=document.querySelectorAll('.tier'), pick=document.getElementById('pick');
+tierBtns.forEach(function(b){b.addEventListener('click',function(){
+  tierBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  pick.textContent='';
+  var t=document.createElement('p');
+  t.textContent='You chose '+b.dataset.n+' ('+b.dataset.a+'). Continue to Zeffy and enter your amount in the Other box. The final amount is always yours to set.';
+  var a=document.createElement('a');a.className='btn main';a.href=ZURL;a.target='_blank';a.rel='noopener';a.textContent='Continue to donate';
+  pick.appendChild(t);pick.appendChild(a);
+});});
+render();
+</script>
+</body>
+</html>
