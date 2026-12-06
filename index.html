@@ -1,212 +1,449 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adopt a Candle – Keep Her Light Alive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#06231e;--bg2:#0b3a31;--ink:#f6efe0;--mute:#b9c9bf;--accent:#ffb347;--btn-ink:#2a1700;--line:rgba(246,239,224,.22);--wax:#f3e6c8;--panel:rgba(255,255,255,.06);color-scheme:dark;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f8f2e4;--bg2:#efe3c6;--ink:#1c2a25;--mute:#475a51;--accent:#a84e08;--btn-ink:#fff;--line:rgba(28,42,37,.25);--wax:#fffaf0;--panel:rgba(255,255,255,.65);color-scheme:light}}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Nunito Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0}
-.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.btn{display:inline-block;font:700 1rem "Nunito Sans",system-ui,sans-serif;text-decoration:none;border:2px solid var(--accent);border-radius:999px;padding:.8rem 1.5rem;cursor:pointer;background:transparent;color:var(--ink)}
-.btn.main{background:var(--accent);color:var(--btn-ink)}
-.btn:hover{filter:brightness(1.08)}
-.hero{background:radial-gradient(55% 60% at 78% 30%,rgba(255,179,71,.22),transparent 70%),linear-gradient(var(--bg),var(--bg2));padding:3.5rem 0 4rem}
-.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
-.hero h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:700}
-.slogan{font:700 clamp(1rem,2.4vw,1.25rem)/1.4 "Nunito Sans",sans-serif;color:var(--accent);margin:1.25rem 0 .75rem}
-.lead{max-width:34rem;color:var(--mute);margin:0 0 1.75rem}
-.cta{display:flex;flex-wrap:wrap;gap:.75rem}
-.big{justify-self:center;width:min(15rem,60vw)}
-.big .c{width:100%;height:auto}
-.c{display:block}
-.c .fl,.c .in{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.6s ease-in-out infinite}
-.c .fl{filter:drop-shadow(0 0 7px rgba(255,170,60,.9))}
-.c:not(.lit) .fl,.c:not(.lit) .in{display:none}
-.new .fl,.new .in{animation:ign .9s ease-out,fl 2.6s .9s ease-in-out infinite}
-@keyframes fl{0%,100%{transform:scale(1) rotate(-1.2deg)}50%{transform:scale(.94,1.07) rotate(1.4deg)}}
-@keyframes ign{from{transform:scale(0)}to{transform:scale(1)}}
-section{padding:3.5rem 0}
-h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.75rem}
-.sub{color:var(--mute);max-width:38rem;margin:0 0 1.5rem}
-.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin-bottom:.5rem}
-label{display:block;font-weight:700;margin-bottom:.3rem}
-input[type=text]{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;width:min(22rem,100%)}
-.note{font-size:.9rem;color:var(--mute);margin:.25rem 0 0}
-output{display:block;font-weight:700;margin:1.5rem 0 .75rem}
-.wall{list-style:none;margin:0;padding:1.25rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:1rem .75rem;background:var(--panel);border:1px solid var(--line);border-radius:1rem}
-.cell{position:relative;text-align:center;min-height:9rem}
-.cell .c{width:3.4rem;margin:0 auto;position:relative}
-.cell.lit::before{content:"";position:absolute;left:50%;top:-.2rem;width:6rem;height:6rem;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,179,71,.35),transparent 65%);pointer-events:none}
-.lbl{display:block;font-size:.8rem;line-height:1.3;margin-top:.35rem;overflow-wrap:anywhere}
-.thanks{margin-top:1.5rem;padding:1.25rem 1.5rem;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 .8rem .8rem 0}
-.thanks[hidden]{display:none}
-.thanks p{margin:0 0 1rem;max-width:40rem}
-.alt{background:var(--bg2)}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem;margin-top:1.5rem}
-.three h3{font-size:1.2rem;margin-bottom:.35rem}
-.three p{margin:0;color:var(--mute)}
-footer{padding:2.5rem 0 3rem;color:var(--mute);font-size:.95rem}
-footer p{margin:0 0 .5rem}
-.hero .wrap.by{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;margin-bottom:2.25rem}
-.by p{margin:0;max-width:34rem;font-weight:600;color:var(--accent);font-size:1rem;line-height:1.45}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;max-width:44rem}
-.tier{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:.9rem;padding:.9rem .5rem;cursor:pointer;text-align:center}
-.tier b{display:block;font:700 1.6rem Fraunces,Georgia,serif}
-.tier span{font-size:.9rem;color:var(--mute)}
-.tier[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 18px rgba(255,179,71,.35)}
-.pick{margin-top:1.25rem;min-height:3.5rem}
-.pick p{margin:0 0 .75rem;max-width:36rem}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.big{order:-1;width:8rem}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adopt a Candle – Keep Her Light Alive</title>
+  <style>
+    :root {
+      --bg-dark: #0f1c16;
+      --card-bg: #162820;
+      --accent-green: #2ecc71;
+      --accent-gold: #f5b041;
+      --text-light: #f4f6f5;
+      --text-muted: #b8c7bf;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #1b3529 0%, var(--bg-dark) 80%);
+      color: var(--text-light);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    header {
+      padding: 30px 15px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(46, 204, 113, 0.15);
+      color: var(--accent-green);
+      border: 1px solid rgba(46, 204, 113, 0.4);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    h1 span {
+      color: var(--accent-gold);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 25px;
+    }
+
+    /* Interactive Candle Stage */
+    .candle-stage {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 35px 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .candle-container {
+      position: relative;
+      width: 110px;
+      margin: 25px auto 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flame-glow {
+      position: absolute;
+      top: -35px;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, rgba(255, 200, 80, 0.45) 0%, rgba(255, 160, 20, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: pulseGlow 2s infinite alternate;
+    }
+
+    .flame {
+      width: 22px;
+      height: 36px;
+      background: radial-gradient(ellipse at bottom, #fff7d6 10%, #ffbe3b 55%, #e67e22 95%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 18px #ffae00;
+      animation: flicker 1.5s infinite alternate ease-in-out;
+      z-index: 2;
+    }
+
+    .wick {
+      width: 3px;
+      height: 10px;
+      background: #2c2c2c;
+      margin-top: -2px;
+    }
+
+    .candle-wax {
+      position: relative;
+      width: 96px;
+      height: 220px;
+      background: linear-gradient(to right, #e8dfc8, #fffdf7 45%, #dfd3b8);
+      border-radius: 10px 10px 6px 6px;
+      box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.12), 0 10px 25px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+      overflow: hidden;
+    }
+
+    .candle-wax::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 10px 10px 50% 50%;
+    }
+
+    .candle-name {
+      font-family: 'Georgia', serif;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #1e4632;
+      text-align: center;
+      word-break: break-word;
+      line-height: 1.25;
+      z-index: 1;
+    }
+
+    .candle-base {
+      width: 124px;
+      height: 14px;
+      background: linear-gradient(to right, #8e6e3e, #d4af37, #8e6e3e);
+      border-radius: 6px;
+      margin-top: -2px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Input Controls */
+    .controls {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .controls input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.3);
+      color: #ffffff;
+      text-align: center;
+      outline: none;
+    }
+
+    .controls input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    button, .donate-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover, .donate-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-light {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+    }
+
+    .donate-btn {
+      background: var(--accent-green);
+      color: #0b1f14;
+      display: inline-block;
+    }
+
+    /* Campaign Story */
+    .story-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .story-box h2 {
+      color: var(--accent-gold);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .story-box p {
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+
+    /* Wall of Lit Candles */
+    .wall-section h3 {
+      color: #ffffff;
+      margin-bottom: 16px;
+      font-size: 1.25rem;
+    }
+
+    .candle-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .mini-candle-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(245, 176, 65, 0.25);
+      border-radius: 12px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mini-flame {
+      width: 12px;
+      height: 20px;
+      background: radial-gradient(ellipse at bottom, #fff7d6 10%, #ffbe3b 60%, #e67e22 95%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 12px #ffae00;
+      margin-bottom: 4px;
+    }
+
+    .mini-wax {
+      width: 54px;
+      height: 95px;
+      background: linear-gradient(to right, #e8dfc8, #fffdf7 50%, #dfd3b8);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      font-family: Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #1e4632;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    footer {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-1deg); }
+      50% { transform: scale(1.05, 0.96) rotate(1deg); }
+      100% { transform: scale(0.98, 1.04) rotate(-0.5deg); }
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      100% { transform: scale(1.1); opacity: 1; }
+    }
+  </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a1f"/><stop offset=".6" stop-color="#ffc15a"/><stop offset="1" stop-color="#fff1b8"/></linearGradient></defs></svg>
 
-<header class="hero">
-<div class="wrap by">
-<p>A campaign by the SHEEInnovate Global Initiative (SIGI) together with Story Sigana Online Cultural Centre.</p>
-</div>
-<div class="wrap">
-<div>
-<h1>Adopt a Candle – Keep Her Light Alive</h1>
-<p class="slogan">ONE CANDLE. ONE WOMAN. ONE ACT OF SOLIDARITY.</p>
-<p class="lead">Your candle is more than a light. It is a gesture of solidarity that helps turn compassion into practical support for refugee women.</p>
-<div class="cta">
-<a class="btn main" href="#wall">Light your candle</a>
-<a class="btn" href="https://www.zeffy.com/en-CA/donation-form/hygiene-kits-for-women-and-girls" target="_blank" rel="noopener">Donate to hygiene kits</a>
-</div>
-</div>
-<div class="big" id="big"></div>
-</div>
-</header>
+  <div class="container">
+    <header>
+      <div class="badge">SHEEInnovate Global Initiative (SIGI) &amp; Story Sigana</div>
+      <h1>Adopt a Candle – <span>Keep Her Light Alive</span></h1>
+      <p class="subtitle">
+        One Candle. One Woman. One Act of Solidarity. Write your name on a candle to stand with displaced women and girls in Uganda, Kenya, and Sudan.
+      </p>
+    </header>
 
-<main>
-<section id="wall">
-<div class="wrap">
-<h2>Light a candle for her</h2>
-<p class="sub">Add a dedication if you like, or leave it blank to light an anonymous candle. Then turn your candle into support.</p>
-<form id="f" autocomplete="off">
-<div class="row">
-<div>
-<label for="ded">Dedication (optional)</label>
-<input type="text" id="ded" maxlength="40" placeholder="For a mother, a sister, a friend">
-</div>
-<button class="btn main" type="submit">Light my candle</button>
-</div>
-<p class="note">Your wall is saved only in this browser. Your dedication is not sent anywhere.</p>
-</form>
-<div class="thanks" id="thanks" hidden aria-live="polite">
-<p><strong>Your candle is lit.</strong> Now make it count. Every donation to this campaign is used for hygiene kits and basic necessities for women and girls affected by conflict, displacement and poverty.</p>
-<div class="cta">
-<a class="btn main" href="https://www.zeffy.com/en-CA/donation-form/hygiene-kits-for-women-and-girls" target="_blank" rel="noopener">Donate any amount</a>
-<button class="btn" type="button" id="share">Share this campaign</button>
-</div>
-<p class="note" id="msg" role="status"></p>
-</div>
-<output id="count" aria-live="polite"></output>
-<ul class="wall" id="grid" aria-label="Your candle wall"></ul>
-</div>
-</section>
+    <!-- Interactive Candle Section -->
+    <section class="candle-stage">
+      <div class="candle-container">
+        <div class="flame-glow"></div>
+        <div class="flame"></div>
+        <div class="wick"></div>
+        <div class="candle-wax">
+          <span class="candle-name" id="liveCandleName">Your Name</span>
+        </div>
+        <div class="candle-base"></div>
+      </div>
 
-<section id="give">
-<div class="wrap">
-<h2>Choose your light</h2>
-<p class="sub">Every amount counts, from one euro up. Pick a size that feels right, then finish on our secure Zeffy page, where you can type any amount you like.</p>
-<div class="tiers" role="group" aria-label="Suggested amounts">
-<button class="tier" type="button" data-a="€1" data-n="a spark"><b>€1</b><span>A spark</span></button>
-<button class="tier" type="button" data-a="€5" data-n="a flame"><b>€5</b><span>A flame</span></button>
-<button class="tier" type="button" data-a="€10" data-n="a glow"><b>€10</b><span>A glow</span></button>
-<button class="tier" type="button" data-a="€25" data-n="a lantern"><b>€25</b><span>A lantern</span></button>
-<button class="tier" type="button" data-a="€50" data-n="a beacon"><b>€50</b><span>A beacon</span></button>
-</div>
-<div class="pick" id="pick" aria-live="polite"></div>
-</div>
-</section>
+      <div class="controls">
+        <label for="donorNameInput">Write your name on the candle below:</label>
+        <input
+          type="text"
+          id="donorNameInput"
+          maxlength="24"
+          placeholder="Type your name here..."
+          autocomplete="off"
+        />
+        <div class="btn-row">
+          <button type="button" class="btn-light" id="lightCandleBtn">🕯️ Light My Candle</button>
+          <!-- Replace # with your live donation link when ready -->
+          <a href="#story" class="donate-btn">💚 Adopt a Hygiene Kit</a>
+        </div>
+      </div>
+    </section>
 
-<section class="alt">
-<div class="wrap">
-<h2>What your gift supports</h2>
-<p class="sub">The SHEEInnovate Global Initiative Hygiene Kit Program provides essential hygiene kits and dignity support to Sudanese women and girls affected by conflict and displacement in Uganda, Kenya and Sudan.</p>
-<div class="three">
-<div><h3>Chosen with women and girls</h3><p>Local partners select kits with menstrual products and basic hygiene supplies, with input from the women and girls who will use them.</p></div>
-<div><h3>Delivered by local partners</h3><p>Partners distribute the kits, share menstrual health information in languages participants use, and offer a private way to ask questions or give feedback.</p></div>
-<div><h3>Reported openly</h3><p>After distribution, SIGI shares aggregate results: funds raised, kits distributed and participants reached. Donors may stay anonymous.</p></div>
-</div>
-</div>
-</section>
-</main>
+    <!-- Campaign Story -->
+    <section class="story-box" id="story">
+      <h2>Why Your Candle Matters This Christmas</h2>
+      <p>
+        While we gather around warm tables this Christmas—sharing festive meals with family and friends—thousands of women and girls affected by war and displacement in <strong>Uganda, Kenya, and Sudan</strong> are struggling to meet their most basic daily needs.
+      </p>
+      <p>
+        Through <strong>SHEEInnovate Global Initiative’s Hygiene Kit Program</strong> in partnership with <strong>Story Sigana Online Cultural Centre</strong>, every candle you adopt helps deliver essential menstrual hygiene products and basic sanitation supplies directly to women and girls starting over.
+      </p>
+      <p>
+        <strong>Because every woman deserves dignity, regardless of where conflict has taken her.</strong>
+      </p>
+    </section>
 
-<footer>
-<div class="wrap">
-<p>Run together by the SHEEInnovate Global Initiative (SIGI) and Story Sigana Online Cultural Centre.</p>
-<p><a href="https://www.zeffy.com/en-CA/donation-form/hygiene-kits-for-women-and-girls" target="_blank" rel="noopener">Donate on Zeffy</a>, a nonprofit fundraising platform.</p>
-</div>
-</footer>
+    <!-- Wall of Lit Candles -->
+    <section class="wall-section">
+      <h3>🕯️ Candles Lit in Solidarity</h3>
+      <div class="candle-wall" id="candleWall"></div>
+    </section>
 
-<script>
-function candle(lit){
-  return '<svg class="c'+(lit?' lit':'')+'" viewBox="0 0 40 120" aria-hidden="true">'+
-  '<path class="fl" d="M20 6C28 20 31 29 20 45 9 29 12 20 20 6Z" fill="url(#fg)"/>'+
-  '<path class="in" d="M20 24C24 31 25 36 20 44 15 36 16 31 20 24Z" fill="#fff6d6"/>'+
-  '<rect x="19" y="44" width="2" height="9" fill="#5a4630"/>'+
-  '<rect x="9" y="52" width="22" height="64" rx="3" fill="var(--wax)" stroke="var(--line)"/></svg>';
-}
-document.getElementById('big').innerHTML = candle(true);
+    <footer>
+      <p>#AdoptACandle #KeepHerLightAlive #ChristmasOfSolidarity #MenstrualDignity #SHEEInnovate #StorySigana</p>
+    </footer>
+  </div>
 
-var KEY = 'adoptCandle.v1', list = [], newIdx = -1;
-try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (Array.isArray(p)) list = p.slice(0, 500); } } catch (e) {}
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  <script>
+    const nameInput = document.getElementById('donorNameInput');
+    const liveCandleName = document.getElementById('liveCandleName');
+    const lightCandleBtn = document.getElementById('lightCandleBtn');
+    const candleWall = document.getElementById('candleWall');
 
-var grid = document.getElementById('grid'), count = document.getElementById('count');
-function render(){
-  grid.textContent = '';
-  var n = list.length, slots = Math.max(12, n + ((4 - n % 4) % 4));
-  for (var i = 0; i < slots; i++) {
-    var lit = i < n, li = document.createElement('li');
-    li.className = 'cell' + (lit ? ' lit' : '') + (i === newIdx ? ' new' : '');
-    li.innerHTML = candle(lit);
-    var s = document.createElement('span'); s.className = 'lbl';
-    s.textContent = lit ? (list[i].n || 'Anonymous') : '';
-    li.appendChild(s); grid.appendChild(li);
-  }
-  count.textContent = n === 0 ? 'No candles lit yet. Yours can be the first.' : n + (n === 1 ? ' candle lit' : ' candles lit') + ' on your wall';
-}
-document.getElementById('f').addEventListener('submit', function(e){
-  e.preventDefault();
-  var inp = document.getElementById('ded'), name = inp.value.trim().slice(0, 40);
-  list.push({ n: name }); newIdx = list.length - 1; save(); render();
-  inp.value = ''; document.getElementById('thanks').hidden = false;
-});
-document.getElementById('share').addEventListener('click', function(){
-  var msg = document.getElementById('msg'), data = { title: 'Adopt a Candle – Keep Her Light Alive', text: 'One candle. One woman. One act of solidarity. Light a candle for refugee women.', url: location.href.split('#')[0] };
-  if (navigator.share) { navigator.share(data).catch(function(){}); return; }
-  try { navigator.clipboard.writeText(data.url).then(function(){ msg.textContent = 'Link copied. Paste it anywhere to share.'; }, function(){ msg.textContent = 'Copy this page address from your browser to share it.'; }); }
-  catch (e) { msg.textContent = 'Copy this page address from your browser to share it.'; }
-});
-var ZURL='https://www.zeffy.com/en-CA/donation-form/hygiene-kits-for-women-and-girls';
-var tierBtns=document.querySelectorAll('.tier'), pick=document.getElementById('pick');
-tierBtns.forEach(function(b){b.addEventListener('click',function(){
-  tierBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-  pick.textContent='';
-  var t=document.createElement('p');
-  t.textContent='You chose '+b.dataset.n+' ('+b.dataset.a+'). Continue to Zeffy and enter your amount in the Other box. The final amount is always yours to set.';
-  var a=document.createElement('a');a.className='btn main';a.href=ZURL;a.target='_blank';a.rel='noopener';a.textContent='Continue to donate';
-  pick.appendChild(t);pick.appendChild(a);
-});});
-render();
-</script>
+    // Update name live on the main candle as the user types
+    nameInput.addEventListener('input', () => {
+      const value = nameInput.value.trim();
+      liveCandleName.textContent = value ? value : 'Your Name';
+    });
+
+    // Helper function to render a mini candle card on the wall
+    function renderCandleCard(name) {
+      const card = document.createElement('div');
+      card.className = 'mini-candle-card';
+      card.innerHTML = `
+        <div class="mini-flame"></div>
+        <div class="mini-wax">${escapeHTML(name)}</div>
+      `;
+      return card;
+    }
+
+    // Prevent HTML injection from user input
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Load saved candles from browser storage (plus default starter candles)
+    function loadCandles() {
+      const defaultNames = ['SIGI Team', 'Story Sigana', 'Friend of Hope'];
+      const saved = JSON.parse(localStorage.getItem('adoptedCandles') || 'null');
+      const list = saved || defaultNames;
+
+      candleWall.innerHTML = '';
+      list.forEach(name => {
+        candleWall.appendChild(renderCandleCard(name));
+      });
+    }
+
+    // Add the user's named candle when clicking "Light My Candle"
+    lightCandleBtn.addEventListener('click', () => {
+      const enteredName = nameInput.value.trim();
+      if (!enteredName) {
+        alert('Please write your name first to light your candle.');
+        nameInput.focus();
+        return;
+      }
+
+      const defaultNames = ['SIGI Team', 'Story Sigana', 'Friend of Hope'];
+      const saved = JSON.parse(localStorage.getItem('adoptedCandles') || 'null') || defaultNames;
+      saved.unshift(enteredName);
+      localStorage.setItem('adoptedCandles', JSON.stringify(saved));
+
+      candleWall.prepend(renderCandleCard(enteredName));
+      nameInput.value = '';
+      liveCandleName.textContent = enteredName;
+    });
+
+    loadCandles();
+  </script>
 </body>
 </html>
