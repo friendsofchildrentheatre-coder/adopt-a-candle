@@ -146,7 +146,7 @@ footer p{margin:0 0 .5rem}
 <p class="sub">Watch our campaign video to learn more about the women and girls behind this initiative and how hygiene kits help restore dignity and safety.</p>
 <div class="video-box">
 <div class="video-frame">
-<iframe src="https://player.cloudinary.com/embed/?cloud_name=srnfrxlw&amp;public_id=Global_Video" title="Adopt a Candle campaign video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<iframe src="https://player.cloudinary.com/embed/?cloud_name=srnfrxlw&amp;public_id=SHEEInnovate_Global_Campaign_V" title="Adopt a Candle campaign video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 </div>
 </div>
 </div>
@@ -237,17 +237,4 @@ document.getElementById('share').addEventListener('click', function(){
   catch (e) { msg.textContent = 'Copy this page address from your browser to share it.'; }
 });
 
-var ZURL='https://www.zeffy.com/en-CA/donation-form/hygiene-kits-for-women-and-girls';
-var tierBtns=document.querySelectorAll('.tier'), pick=document.getElementById('pick');
-tierBtns.forEach(function(b){b.addEventListener('click',function(){
-  tierBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-  pick.textContent='';
-  var t=document.createElement('p');
-  t.textContent='You chose '+b.dataset.n+' ('+b.dataset.a+'). Continue to Zeffy and enter your amount in the Other box. The final amount is always yours to set.';
-  var a=document.createElement('a');a.className='btn main';a.href=ZURL;a.target='_blank';a.rel='noopener';a.textContent='Continue to donate';
-  pick.appendChild(t);pick.appendChild(a);
-});});
-render();
-</script>
-</body>
-</html>
+var ZURL='
